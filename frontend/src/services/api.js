@@ -1,6 +1,10 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: '/api' });
+// Dev: Vite proxy (vite.config.js) sends /api to localhost:8080.
+// Prod: set VITE_API_URL (e.g. https://my-backend.onrender.com) in the host's env.
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api` : '/api',
+});
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('bms_token');

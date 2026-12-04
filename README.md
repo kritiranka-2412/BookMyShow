@@ -150,3 +150,9 @@ No real money is processed; no real credentials are stored.
   (Silver 0.75×, Gold 1.0×, Platinum 1.35× of the base ticket price).
 - Booking + payment are one JPA transaction each; show_seats rows are locked
   pessimistically while booking (double booking is impossible).
+
+## Deployment
+
+The project ships with Dockerfiles for backend and frontend, a `docker-compose.yml`
+for the full stack (MySQL + API + web), and env-var driven configuration.
+See **[DEPLOYMENT.md](DEPLOYMENT.md)** for Docker, Render/Vercel, and VPS steps.

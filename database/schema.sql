@@ -206,8 +206,12 @@ CREATE TABLE reviews (
 ) ENGINE=InnoDB;
 
 -- Dedicated application user (created by root once)
+-- '%' host allows connections from other containers (Docker/K8s);
+-- for pure local use, 'localhost' is enough.
 CREATE USER IF NOT EXISTS 'bms_user'@'localhost' IDENTIFIED BY 'BmsUser@2026';
 CREATE USER IF NOT EXISTS 'bms_user'@'127.0.0.1' IDENTIFIED BY 'BmsUser@2026';
+CREATE USER IF NOT EXISTS 'bms_user'@'%' IDENTIFIED BY 'BmsUser@2026';
 GRANT ALL PRIVILEGES ON bookmyshow_db.* TO 'bms_user'@'localhost';
 GRANT ALL PRIVILEGES ON bookmyshow_db.* TO 'bms_user'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON bookmyshow_db.* TO 'bms_user'@'%';
 FLUSH PRIVILEGES;
